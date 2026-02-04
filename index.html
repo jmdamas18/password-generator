@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="assets/styles/style.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <header class="header">
+        <h1>Password Generator</h1>
+      </header>
+
+      <section class="password-display">
+        <div class="password-container">
+          <input type="password" id="passwordOutput" readonly placeholder="P4$5W0rD!" aria-label="Generated Password" />
+
+          <button id="toggleObscure" class="btn-icon" aria-label="Show/Hide Password">
+            <!-- Icon handled via CSS or textual fallback for now, maybe SVG valid in vanilla -->
+            👁️
+          </button>
+        </div>
+        <button id="copyBtn" class="btn-copy" aria-label="Copy to Clipboard">Copy</button>
+      </section>
+
+      <div class="strength-meter">
+        <span id="strengthText">Strength: </span>
+        <div class="strength-bars">
+          <div class="bar" id="strengthBar"></div>
+        </div>
+      </div>
+
+      <form id="generatorForm" class="controls">
+        <div class="control-group length-control">
+          <div class="length-label">
+            <label for="lengthRange">Character Length</label>
+            <span id="lengthValue">12</span>
+          </div>
+
+          <!-- Range 4 to 20 seems reasonable defaults, requirement didn't specify min/max -->
+          <input type="range" id="lengthRange" min="4" max="32" value="12" />
+        </div>
+
+        <div class="control-group checkboxes">
+          <label class="checkbox-container">
+            <input type="checkbox" id="includeUppercase" checked />
+            <span class="checkmark"></span>
+            Include Uppercase Letters (A-Z)
+          </label>
+
+          <label class="checkbox-container">
+            <input type="checkbox" id="includeLowercase" checked />
+            <span class="checkmark"></span>
+            Include Lowercase Letters (a-z)
+          </label>
+
+          <label class="checkbox-container">
+            <input type="checkbox" id="includeNumbers" checked />
+            <span class="checkmark"></span>
+            Include Numbers (0-9)
+          </label>
+
+          <label class="checkbox-container">
+            <input type="checkbox" id="includeSymbols" />
+            <span class="checkmark"></span>
+            Include Symbols <span id="symbolCharsDisplay"></span>
+          </label>
+        </div>
+
+        <button type="submit" id="generateBtn" class="btn-generate">Generate ⚡</button>
+      </form>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="assets/scripts/script.js"></script>
+  </body>
+</html>
